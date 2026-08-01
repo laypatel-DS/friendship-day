@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Friendship Day 🌸 — A Little Letter For You</title>
+<meta name="description" content="A heartfelt Friendship Day tribute — a gentle, glowing letter of gratitude for a true friend.">
+<meta name="theme-color" content="#FFD6E8">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ CINEMATIC LOADING SCREEN ============ -->
+<div id="loader" class="loader" role="status" aria-live="polite" aria-label="Loading your letter">
+  <div class="loader__aurora"></div>
+  <div class="loader__content">
+    <div class="loader__heart" aria-hidden="true">
+      <svg viewBox="0 0 32 29" class="loader__heart-svg">
+        <path d="M16 28.5S1 19.6 1 9.6C1 4.3 5 1 9.5 1c2.9 0 5.4 1.5 6.5 3.9C17.1 2.5 19.6 1 22.5 1 27 1 31 4.3 31 9.6c0 10-15 18.9-15 18.9z"/>
+      </svg>
+    </div>
+    <p class="loader__word">gathering little pieces of gratitude</p>
+    <div class="loader__bar" aria-hidden="true">
+      <div class="loader__bar-fill" id="loaderFill"></div>
+    </div>
+    <p class="loader__percent" id="loaderPercent">0%</p>
+  </div>
+  <div class="loader__veil"></div>
+</div>
+
+<!-- ============ GLOBAL BACKGROUND LAYERS ============ -->
+<div class="bg-scene" aria-hidden="true">
+  <div class="bg-scene__aurora"></div>
+  <div class="bg-scene__blob bg-scene__blob--1"></div>
+  <div class="bg-scene__blob bg-scene__blob--2"></div>
+  <div class="bg-scene__blob bg-scene__blob--3"></div>
+  <div class="bg-scene__stars" id="starsLayer"></div>
+  <div class="bg-scene__clouds">
+    <span class="cloud cloud--a"></span>
+    <span class="cloud cloud--b"></span>
+    <span class="cloud cloud--c"></span>
+  </div>
+</div>
+
+<!-- Falling petals canvas -->
+<canvas id="petalCanvas" class="petal-canvas" aria-hidden="true"></canvas>
+
+<!-- Fireworks canvas -->
+<canvas id="fireworkCanvas" class="firework-canvas" aria-hidden="true"></canvas>
+
+<!-- Ambient floating hearts layer -->
+<div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+
+<!-- Cursor trail layer (desktop only, injected by JS) -->
+<div class="cursor-trail" id="cursorTrail" aria-hidden="true"></div>
+
+<!-- ============ MUSIC PLAYER ============ -->
+<div class="music-player" id="musicPlayer" aria-label="Background music controls">
+  <audio id="bgMusic" loop preload="none">
+    <source src="assets/music.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-player__toggle" id="musicToggle" aria-pressed="false" aria-label="Play gentle piano music">
+    <span class="music-player__note" aria-hidden="true">♪</span>
+  </button>
+  <div class="music-player__panel" id="musicPanel">
+    <button class="music-player__btn" id="playBtn" aria-label="Play music" title="Play">▶</button>
+    <button class="music-player__btn" id="pauseBtn" aria-label="Pause music" title="Pause">❚❚</button>
+    <button class="music-player__btn" id="muteBtn" aria-label="Mute music" title="Mute" aria-pressed="false">🔊</button>
+    <input type="range" id="volumeSlider" class="music-player__volume" min="0" max="100" value="45" aria-label="Volume">
+  </div>
+</div>
+
+<!-- ============ MAIN CONTENT ============ -->
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__rays" aria-hidden="true"></div>
+    <p class="hero__eyebrow reveal" data-reveal="fade-up">a small letter, sent with love</p>
+    <h1 class="hero__title reveal" data-reveal="blur">
+      <span id="typedGreeting" class="hero__typed"></span><span class="hero__cursor" aria-hidden="true">|</span>
+    </h1>
+    <p class="hero__subtitle reveal" data-reveal="fade-up" data-delay="200">
+      "Some people become family without sharing the same blood."
+    </p>
+
+    <div class="hero__card glass reveal" data-reveal="zoom" data-delay="350">
+      <p class="hero__card-text">
+        This little page is for the friend who turned ordinary days into
+        the best kind of memories. Take your time. Scroll gently.
+      </p>
+      <button class="btn-open-heart" id="openHeartBtn">
+        <span class="btn-open-heart__glow" aria-hidden="true"></span>
+        <span class="btn-open-heart__label">Open My Heart</span>
+        <span class="btn-open-heart__icon" aria-hidden="true">❤</span>
+      </button>
+    </div>
+
+    <a href="#appreciation" class="hero__scroll-hint" aria-label="Scroll to continue">
+      <span class="hero__scroll-dot"></span>
+      scroll
+    </a>
+  </section>
+
+  <!-- APPRECIATION MESSAGE (revealed on Open My Heart) -->
+  <section class="appreciation" id="appreciation">
+    <div class="appreciation__inner">
+      <p class="section-eyebrow reveal" data-reveal="fade-up">from my heart to yours</p>
+      <h2 class="section-title reveal" data-reveal="fade-up">A Few Things I Never Say Enough</h2>
+
+      <div class="appreciation__locked" id="appreciationLocked">
+        <div class="locket" id="locket" aria-hidden="true">
+          <svg viewBox="0 0 120 140" class="locket__svg">
+            <path class="locket__chain" d="M60 0 V30" />
+            <circle class="locket__ring" cx="60" cy="38" r="14" />
+            <path class="locket__body" d="M20 60 Q60 40 100 60 L92 110 Q60 130 28 110 Z" />
+            <path class="locket__heart" d="M60 96s-16-9.6-16-20.8c0-5.6 4.4-9.6 9.4-9.6 3 0 5.8 1.5 6.6 4 0.8-2.5 3.6-4 6.6-4 5 0 9.4 4 9.4 9.6C76 86.4 60 96 60 96z"/>
+          </svg>
+          <p class="locket__hint">tap "Open My Heart" above to unlock this letter</p>
+        </div>
+      </div>
+
+      <div class="appreciation__grid" id="appreciationGrid">
+        <p class="appreciation__line reveal" data-reveal="fade-up">Thank you for your kindness — the kind that shows up quietly, without being asked.</p>
+        <p class="appreciation__line reveal" data-reveal="fade-up" data-delay="80">Thank you for standing beside me during the moments that were hard to stand through alone.</p>
+        <p class="appreciation__line reveal" data-reveal="fade-up" data-delay="160">Your care means more than words could ever carry, and I've never quite known how to say it.</p>
+        <p class="appreciation__line reveal" data-reveal="fade-up" data-delay="240">I hope your days ahead are gentle, and your future is full of the happiness you give so freely.</p>
+        <p class="appreciation__line reveal" data-reveal="fade-up" data-delay="320">Thank you, simply, for being such a wonderful friend. I don't take it for granted.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRIENDSHIP TIMELINE -->
+  <section class="timeline-section" id="timeline">
+    <p class="section-eyebrow reveal" data-reveal="fade-up">the years, gently kept</p>
+    <h2 class="section-title reveal" data-reveal="fade-up">Our Little Timeline</h2>
+
+    <div class="timeline">
+      <div class="timeline__line" aria-hidden="true"></div>
+
+      <div class="timeline__item reveal" data-reveal="slide-right">
+        <span class="timeline__year">2020</span>
+        <div class="timeline__card glass">Our friendship began — quietly, the way good things often do.</div>
+      </div>
+      <div class="timeline__item timeline__item--right reveal" data-reveal="slide-left">
+        <span class="timeline__year">2021</span>
+        <div class="timeline__card glass">Countless smiles, and a hundred small jokes only we understood.</div>
+      </div>
+      <div class="timeline__item reveal" data-reveal="slide-right">
+        <span class="timeline__year">2022</span>
+        <div class="timeline__card glass">Beautiful memories, stacked up gently, one ordinary day at a time.</div>
+      </div>
+      <div class="timeline__item timeline__item--right reveal" data-reveal="slide-left">
+        <span class="timeline__year">2023</span>
+        <div class="timeline__card glass">Growing stronger — through distance, silence, and everything between.</div>
+      </div>
+      <div class="timeline__item reveal" data-reveal="slide-right">
+        <span class="timeline__year">2024</span>
+        <div class="timeline__card glass">Supporting each other, without needing to be asked to.</div>
+      </div>
+      <div class="timeline__item timeline__item--right reveal" data-reveal="slide-left">
+        <span class="timeline__year">2025</span>
+        <div class="timeline__card glass">Through difficult times, you were the softest place to land.</div>
+      </div>
+      <div class="timeline__item reveal" data-reveal="slide-right">
+        <span class="timeline__year">2026</span>
+        <div class="timeline__card glass">Forever grateful — this page is proof I mean it.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO GALLERY -->
+  <section class="gallery-section" id="gallery">
+    <p class="section-eyebrow reveal" data-reveal="fade-up">little moments, framed</p>
+    <h2 class="section-title reveal" data-reveal="fade-up">A Few Memories I Keep</h2>
+    <p class="gallery-note reveal" data-reveal="fade-up">Swap in your own photos anytime — just replace the files in <code>/assets</code>.</p>
+
+    <div class="gallery" id="gallery-grid">
+      <button class="gallery__main reveal" data-reveal="zoom" data-lightbox data-full="assets/photo1.jpg" aria-label="Open photo in lightbox">
+        <img src="assets/photo1.jpg" alt="A warm shared memory" loading="lazy" width="900" height="1100">
+      </button>
+      <button class="gallery__side reveal" data-reveal="fade-up" data-delay="100" data-lightbox data-full="assets/photo2.jpg" aria-label="Open photo in lightbox">
+        <img src="assets/photo2.jpg" alt="A cheerful shared memory" loading="lazy" width="900" height="1100">
+      </button>
+      <button class="gallery__side reveal" data-reveal="fade-up" data-delay="200" data-lightbox data-full="assets/photo3.jpg" aria-label="Open photo in lightbox">
+        <img src="assets/photo3.jpg" alt="A calm shared memory" loading="lazy" width="900" height="1100">
+      </button>
+      <button class="gallery__side reveal" data-reveal="fade-up" data-delay="300" data-lightbox data-full="assets/photo4.jpg" aria-label="Open photo in lightbox">
+        <img src="assets/photo4.jpg" alt="A joyful shared memory" loading="lazy" width="900" height="1100">
+      </button>
+    </div>
+  </section>
+
+  <!-- HANDWRITTEN LETTER -->
+  <section class="letter-section" id="letter">
+    <p class="section-eyebrow reveal" data-reveal="fade-up">written slowly, meant sincerely</p>
+    <div class="letter reveal" data-reveal="blur">
+      <div class="letter__paper">
+        <p class="letter__text">
+          Dear friend,<br><br>
+          I don't know if I say this enough, so let me say it here, where it can't be rushed or interrupted.
+          You have made ordinary days feel lighter simply by being in them. You listen without judging,
+          you show up without needing a reason, and you've held space for me even when I didn't know
+          how to ask for it. I am endlessly thankful for your patience, your honesty, and the calm you
+          carry into every room. Whatever this year brings, I hope it brings it back to you tenfold.
+          <br><br>
+          Happy Friendship Day.
+        </p>
+        <p class="letter__sign">— with all my gratitude</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMORY CARDS -->
+  <section class="memory-section" id="memories">
+    <p class="section-eyebrow reveal" data-reveal="fade-up">what this friendship is made of</p>
+    <h2 class="section-title reveal" data-reveal="fade-up">Pieces I Hold Onto</h2>
+
+    <div class="memory-grid">
+      <article class="memory-card glass reveal" data-reveal="fade-up">
+        <span class="memory-card__icon" aria-hidden="true">🌷</span>
+        <h3>Kindness</h3>
+        <p>Given freely, never counted.</p>
+      </article>
+      <article class="memory-card glass reveal" data-reveal="fade-up" data-delay="60">
+        <span class="memory-card__icon" aria-hidden="true">😄</span>
+        <h3>Laughter</h3>
+        <p>The kind that turns hard days soft.</p>
+      </article>
+      <article class="memory-card glass reveal" data-reveal="fade-up" data-delay="120">
+        <span class="memory-card__icon" aria-hidden="true">🤍</span>
+        <h3>Support</h3>
+        <p>Quiet, steady, always there.</p>
+      </article>
+      <article class="memory-card glass reveal" data-reveal="fade-up" data-delay="180">
+        <span class="memory-card__icon" aria-hidden="true">🌙</span>
+        <h3>Trust</h3>
+        <p>Built slowly, kept carefully.</p>
+      </article>
+      <article class="memory-card glass reveal" data-reveal="fade-up" data-delay="240">
+        <span class="memory-card__icon" aria-hidden="true">✨</span>
+        <h3>Smiles</h3>
+        <p>Easy to find, whenever you're near.</p>
+      </article>
+      <article class="memory-card glass reveal" data-reveal="fade-up" data-delay="300">
+        <span class="memory-card__icon" aria-hidden="true">🌸</span>
+        <h3>Gratitude</h3>
+        <p>The whole reason this page exists.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- QUOTES -->
+  <section class="quotes-section" id="quotes">
+    <div class="quotes" id="quotesWrap">
+      <blockquote class="quotes__item is-active">"A true friend is the one who walks in when the rest of the world walks out."</blockquote>
+      <blockquote class="quotes__item">"Friendship is the only cement that will hold the world together."</blockquote>
+      <blockquote class="quotes__item">"In the sweetness of friendship, let there be laughter and the sharing of pleasures."</blockquote>
+      <blockquote class="quotes__item">"A good friend knows all your stories. A best friend helped you write them."</blockquote>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p class="footer__made">
+      Made with gratitude,<br>
+      care,<br>
+      and countless good wishes.
+    </p>
+    <p class="footer__sign">— Lay ❤</p>
+    <a href="#top" class="footer__top">back to the top</a>
+  </footer>
+
+</main>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview" hidden>
+  <button class="lightbox__close" id="lightboxClose" aria-label="Close photo preview">✕</button>
+  <img src="" alt="" id="lightboxImg" class="lightbox__img">
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
